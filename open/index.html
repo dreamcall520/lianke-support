@@ -14,18 +14,18 @@
 <img src="../icon.png" alt="练刻图标">
 <h1>打开练刻</h1><p>课程安排与学员管理</p>
 <a class="open" href="lianke://open" id="open">打开 App</a>
-<a class="store" href="https://apps.apple.com/app/id6843949368" id="store">前往 App Store</a>
-<small id="hint">已安装新版练刻可直接打开；尚未安装可前往 App Store 下载。<br>微信内无法打开时，请选择右上角“在浏览器打开”。</small>
+<a class="store" href="https://apps.apple.com/cn/app/id6843949368" id="store">前往 App Store</a>
+<small id="hint">已安装新版练刻可直接打开；尚未安装可前往 App Store 下载。<br>微信内无法打开时，请在 App Store 搜索「练刻」。</small>
 </main><script>
 // A standard custom-scheme handoff: never claim installation detection or a Universal Link.
 let handoffTimer;
 function openApp(){
   clearTimeout(handoffTimer);
-  handoffTimer=setTimeout(()=>{if(!document.hidden)location.href='https://apps.apple.com/app/id6843949368'},1800);
+  handoffTimer=setTimeout(()=>{if(!document.hidden)location.href='https://apps.apple.com/cn/app/id6843949368'},1800);
 }
 document.getElementById('open').addEventListener('click',openApp);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(handoffTimer)});
 window.addEventListener('pagehide',()=>clearTimeout(handoffTimer));
 // QR scans land here; browsers may require one additional tap before opening an app.
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)){openApp();location.href='lianke://open'}
+if(/iPhone|iPad|iPod/.test(navigator.userAgent) && !/MicroMessenger/i.test(navigator.userAgent)){openApp();location.href='lianke://open'}
 </script></body></html>
